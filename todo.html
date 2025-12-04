@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Task Tracker App</title>
+    <link rel="stylesheet" href="todo.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <div class="task-form-panel">
+        <h1>Task Tracker</h1>
+
+        <form id="task-form" autocomplete="off">
+          <label for="task-title">Title</label>
+          <input
+            class="task-title-input"
+            id="task-title"
+            type="text"
+            placeholder="What task do you have?"
+            required
+          />
+
+          <label for="task-description">Description</label>
+          <textarea
+            id="task-description"
+            class="task-description-input"
+            placeholder="Describe your task (optional)"
+          ></textarea>
+
+          <label for="task-due-date">Due date & time</label>
+          <input id="task-due-date" class="task-due-date-input" type="datetime-local" required />
+
+          <div class="form-actions">
+            <button type="submit" id="submit-task-btn" class="btn-submit-task">Add Task</button>
+            <button type="button" id="cancel-edit-btn" class="btn-cancel-edit" style="display: none;">Cancel</button>
+            <button type="button" id="delete-all-tasks-btn" class="btn-delete-all">
+              Delete All
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="tasks-panel">
+        <div class="tasks-header">
+          <h2>Tasks</h2>
+        </div>
+
+        <ul class="tasks-list" id="tasks-list"></ul>
+        <div id="empty-state" class="empty-state" style="display: none">
+          No tasks yet!
+        </div>
+      </div>
+    </div>
+
+    <script src="todo.js"></script>
+  </body>
+</html>

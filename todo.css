@@ -1,0 +1,306 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(to top, violet, blue);
+    min-height: 100vh;
+    padding: 28px;
+}
+
+.app-container {
+    max-width: 500px;
+    margin: auto;
+    grid-template-columns: 420px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .app-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.task-form-panel {
+    background-color: white;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid white;
+    box-shadow: 0 6px 24px grey;
+}
+
+.task-form-panel h1 {
+    margin: 0 0 10px 0;
+    font-size: 24px;
+    letter-spacing: -0.2px;
+    color: #333333;
+}
+
+label {
+    display: block;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: grey;
+}
+
+input[type="text"],
+input[type="datetime-local"],
+textarea {
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--input);
+    border: 1px solid grey;
+    color: var(--text);
+    outline: none;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+.task-title-input,
+.task-description-input,
+.task-due-date-input {
+    display: block;
+}
+
+input[type="text"]:focus,
+input[type="datetime-local"]:focus,
+textarea:focus {
+    border-color: violet;
+    box-shadow: 0 10px 15px pink;
+}
+
+textarea {
+    min-height: 92px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+}
+
+.btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-submit-task {
+    background-color: lightblue;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.btn-submit-task:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-cancel-edit {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: grey;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.btn-cancel-edit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-delete-all {
+    background: red;
+    border: 1px solid var(--border);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-delete-all:hover {
+    background: darkred;
+    color: white;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.tasks-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.tasks-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tasks-header h2 {
+    margin-top: 20px;
+    color: white;
+    font-size: 24px;
+}
+
+.tasks-list {
+    display: grid;
+    gap: 12px;
+    list-style: none;
+}
+
+.task-card {
+    background: white;
+    border: 1px solid grey;
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 8px #6366f1;
+    transition: all 0.2s ease;
+    cursor: pointer; 
+    user-select: none; 
+}
+
+.task-card:hover {
+    box-shadow: 0 4px 16px #333333;
+    transform: translateY(-2px);
+}
+
+.task-card:active {
+    transform: translateY(0); 
+}
+
+.task-content h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #333333;
+}
+
+.task-description {
+    color: grey;
+    font-size: 13px;
+    margin-top: 6px;
+    line-height: 1.4;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.task-due-date {
+    margin-top: 10px;
+    color: grey;
+    font-size: 12px;
+}
+
+.overdue-label {
+    color: pink;
+    font-weight: 600;
+}
+
+/* Completed task styles */
+.task-card.completed {
+    background-color: #f9f9f9;
+    border: 1px solid lightgrey;
+}
+
+.task-card.completed h3,
+.task-card.completed .task-description,
+.task-card.completed .task-due-date {
+    opacity: 0.5;
+    text-decoration: line-through;
+}
+
+/* Add checkmark before completed task title */
+.task-card.completed h3::before {
+    content: "✔ ";
+    color: green;
+    font-weight: bold;
+}
+
+.task-card.overdue {
+    border-color: none;
+}
+
+.task-action-buttons {
+    display: flex;
+    gap: 7px;
+}
+
+.btn-task-action {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background-color: lightblue;
+    color: #333333;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-task-action:hover {
+    background: lightgrey;
+}
+
+.btn-delete-task {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: red;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-delete-task:hover {
+    background: darkred;
+    color: white;
+}
+
+.empty-state {
+    padding: 40px 24px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    border: 2px solid blueviolet;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 15px;
+}
